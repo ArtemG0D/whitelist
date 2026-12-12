@@ -1,1 +1,16 @@
 
+$dns = @(
+    @{IP="1.1.1.1"; Template="https://cloudflare-dns.com/dns-query"},
+    @{IP="1.0.0.1"; Template="https://cloudflare-dns.com/dns-query"},
+    @{IP="8.8.8.8"; Template="https://dns.google/dns-query"},
+    @{IP="8.8.4.4"; Template="https://dns.google/dns-query"},
+    @{IP="9.9.9.9"; Template="https://dns.quad9.net/dns-query"}
+)
+
+foreach ($d in $dns) {
+    Add-DnsClientDohServerAddress -ServerAddress $d.IP -DohTemplate $d.Template -AllowFallbackToUdp $false -AutoUpgrade $true
+}
+
+Clear-DnsClientCache
+
+Get-DnsClientDohServerAddress | Format-Table ServerAddress, DohTemplate, AllowFallbackToUdp
